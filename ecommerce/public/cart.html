@@ -2,37 +2,235 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Your Cart | Fitoor</title>
   <link rel="icon" href="/images/logo.png">
   <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 <body>
-  <header class="site-header">
-    <a href="/" class="logo">
-      <img src="/images/logo.png" alt="Fitoor logo">
-    </a>
 
-    <nav class="main-nav">
+  <div class="topbar">
+    <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+    <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+    <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+    <a href="https://www.pinterest.com/" target="_blank" rel="noopener noreferrer" aria-label="Pinterest"><i class="fa-brands fa-pinterest-p"></i></a>
+    <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+    <a href="/cart.html" class="active">Cart (<span data-cart-count>0</span>)</a>
+  </div>
+
+  <header class="site-header">
+    <a href="/" class="logo"><img src="/images/logo.png" alt="Fitoor logo"></a>
+    <nav class="main-nav" aria-label="Main navigation">
       <a href="/">Home</a>
       <a href="/shop.html">Shop</a>
-      <a href="/cart.html" class="active">
-        Cart (<span data-cart-count>0</span>)
-      </a>
+      <a href="/about.html">About Us</a>
+      <a href="/contact.html">Contact Us</a>
     </nav>
   </header>
 
-  <main class="shop-container">
-    <h1 class="page-title">Your Shopping Cart</h1>
-    <div id="cart-items"></div>
-    <div id="cart-summary"></div>
+  <nav class="category-nav" aria-label="Art categories">
+    <a href="/shop.html?category=Paintings">Paintings</a>
+    <a href="/shop.html?category=Drawings">Drawings</a>
+    <a href="/shop.html?category=Mandalas">Mandalas</a>
+    <a href="/shop.html?category=Calligraphy">Calligraphy</a>
+  </nav>
+
+  <main>
+    <h1 class="page-title">Your Cart</h1>
+
+    <div class="shop-container">
+      <p id="cartEmpty" class="empty">
+        Your cart is empty. <a href="/shop.html" class="pd-link">Continue shopping</a>
+      </p>
+
+      <div id="cartList"></div>
+
+      <div id="cart-summary" style="display: none;">
+        <p>Items: <span id="cartItems">0</span></p>
+        <p><strong>Subtotal: PKR <span id="cartSubtotal">0</span></strong></p>
+        <a href="/contact.html" class="btn">Contact Us to Place Order</a>
+      </div>
+    </div>
   </main>
 
   <footer class="site-footer">
-    <p>© 2026 Fitoor. All rights reserved.</p>
-    <p><a href="/about.html">About Us</a> · <a href="/contact.html">Contact Us</a></p>
+    <div class="footer-top">
+
+      <div class="footer-col footer-brand">
+        <img src="/images/logo.png" alt="Fitoor logo" class="footer-logo">
+        <p class="footer-tagline">Integrating Art Into Your Life.</p>
+        <ul class="footer-contact">
+          <li><i class="fa-solid fa-location-dot"></i> Lahore, Pakistan</li>
+          <li><i class="fa-solid fa-mobile-screen"></i> Phone: 0304 567 2131</li>
+          <li><i class="fa-regular fa-envelope"></i> Email: ayeshamansoor970@gmail.com</li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Our Categories</h3>
+        <ul class="footer-links">
+          <li><a href="/shop.html?category=Paintings">Paintings</a></li>
+          <li><a href="/shop.html?category=Drawings">Drawings</a></li>
+          <li><a href="/shop.html?category=Mandalas">Mandalas</a></li>
+          <li><a href="/shop.html?category=Calligraphy">Calligraphy</a></li>
+          <li><a href="/shop.html?category=Animal%20Life">Animal Life</a></li>
+          <li><a href="/shop.html?category=Landscape">Landscape</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Useful Links</h3>
+        <ul class="footer-links">
+          <li><a href="/about.html">About Us</a></li>
+          <li><a href="/contact.html">Contact Us</a></li>
+          <li><a href="/shop.html">Shop All Artworks</a></li>
+          <li><a href="/cart.html">Your Cart</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Newsletter</h3>
+        <p class="footer-newsletter-text">Subscribe for new artworks and offers.</p>
+        <form class="footer-newsletter" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Subscribed';">
+          <input type="email" placeholder="Your email address" required aria-label="Email address">
+          <button type="submit">Sign Up</button>
+        </form>
+      </div>
+
+    </div>
+
+    <div class="footer-tags">
+      <h4 class="footer-tags-title">Tags</h4>
+      <p>
+        <a href="/shop.html?category=Paintings">Paintings</a> |
+        <a href="/shop.html?category=Drawings">Drawings</a> |
+        <a href="/shop.html?category=Mandalas">Mandalas</a> |
+        <a href="/shop.html?category=Calligraphy">Calligraphy</a> |
+        <a href="/shop.html?category=Landscape">Paintings Landscape</a> |
+        <a href="/shop.html?category=Animal%20Life">Paintings Animal Life</a> |
+        <a href="/shop.html">Buy Paintings Online</a> |
+        <a href="/shop.html">Buy Drawing Online</a> |
+        <a href="/shop.html">Buy Mandalas Online</a> |
+        <a href="/shop.html">Pakistan Art Shop</a> |
+        <a href="/shop.html">Buy Pakistani Art</a> |
+        <a href="/shop.html">Contemporary Art</a> |
+        <a href="/shop.html">Modern Art</a> |
+        <a href="/shop.html">Art in Pakistan</a>
+      </p>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 Fitoor. All rights reserved.</p>
+      <p><a href="/about.html">About Us</a> · <a href="/contact.html">Contact Us</a></p>
+    </div>
   </footer>
 
-  <script src="/js/cart.js"></script>
+  <script>
+    (() => {
+      const CART_KEY = "fitoorCart";
+      const list = document.getElementById("cartList");
+      const emptyMsg = document.getElementById("cartEmpty");
+      const summary = document.getElementById("cart-summary");
+
+      const escapeHTML = (value = "") =>
+        String(value).replace(/[&<>"']/g, (c) => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        })[c]);
+
+      function getCart() {
+        try {
+          const cart = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+          return Array.isArray(cart) ? cart : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function saveCart(cart) {
+        localStorage.setItem(CART_KEY, JSON.stringify(cart));
+        render();
+      }
+
+      function updateCartCount() {
+        const count = getCart().reduce((total, item) => total + (Number(item.quantity) || 0), 0);
+        document.querySelectorAll("[data-cart-count]").forEach((node) => {
+          node.textContent = count;
+        });
+      }
+
+      function render() {
+        const cart = getCart();
+        updateCartCount();
+
+        if (!cart.length) {
+          list.innerHTML = "";
+          emptyMsg.style.display = "";
+          summary.style.display = "none";
+          return;
+        }
+
+        emptyMsg.style.display = "none";
+        summary.style.display = "";
+
+        let subtotal = 0;
+        let items = 0;
+
+        list.innerHTML = cart
+          .map((item, index) => {
+            const price = Number(item.price) || 0;
+            const quantity = Number(item.quantity) || 1;
+            const total = price * quantity;
+            subtotal += total;
+            items += quantity;
+
+            return `
+              <div class="cart-item">
+                <img src="${escapeHTML(item.image || "/images/logo.png")}" alt="${escapeHTML(item.name)}">
+                <div>
+                  <h2>${escapeHTML(item.name)}</h2>
+                  <p>PKR ${price.toLocaleString("en-PK")} each</p>
+                  <label>
+                    Quantity
+                    <input type="number" min="1" max="99" value="${quantity}" data-index="${index}">
+                  </label>
+                  <button type="button" class="cart-remove" data-index="${index}">Remove</button>
+                </div>
+                <strong>PKR ${total.toLocaleString("en-PK")}</strong>
+              </div>`;
+          })
+          .join("");
+
+        document.getElementById("cartItems").textContent = items;
+        document.getElementById("cartSubtotal").textContent = subtotal.toLocaleString("en-PK");
+      }
+
+      list.addEventListener("change", (event) => {
+        if (!event.target.matches("input[data-index]")) return;
+
+        const cart = getCart();
+        const index = Number(event.target.dataset.index);
+        let quantity = parseInt(event.target.value, 10);
+        if (!Number.isFinite(quantity) || quantity < 1) quantity = 1;
+        if (quantity > 99) quantity = 99;
+
+        if (cart[index]) {
+          cart[index].quantity = quantity;
+          saveCart(cart);
+        }
+      });
+
+      list.addEventListener("click", (event) => {
+        if (!event.target.matches(".cart-remove")) return;
+
+        const cart = getCart();
+        cart.splice(Number(event.target.dataset.index), 1);
+        saveCart(cart);
+      });
+
+      render();
+    })();
+  </script>
+
 </body>
 </html>

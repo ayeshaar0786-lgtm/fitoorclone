@@ -1,6 +1,8 @@
-require("dotenv").config();
+const path = require("path");
+require("dotenv").config({ path: path.join(__dirname, "..", ".env") });
+
 const mongoose = require("mongoose");
-const Product = require("../models/Product");
+const Product = require("../models/product");
 
 const products = [
   {
@@ -17,7 +19,7 @@ const products = [
     name: "Sunset and Night",
     price: 18000,
     description: "Sunset and night in one canvas: a red and orange sky with a golden sun and two birds, dark hills, and a glowing moon above stars.",
-    image: "/images/photo4.jpg",
+    image: "/images/photo1.jpg",
     mockup: "/images/sunset-night-room.jpg",
     category: "Paintings",
     medium: "Acrylic on canvas",
@@ -72,7 +74,7 @@ const products = [
     name: "Sailboat at Sunset",
     price: 0,
     description: "Oil painting of a sailboat on calm water at sunset, with glowing clouds and golden reflections on the sea.",
-    image: "/images/slide1.jpg",
+    image: "/images/slide6.jpg",
     category: "Landscape",
     medium: "Oil",
     orientation: "Horizontal",
@@ -81,7 +83,7 @@ const products = [
     name: "Arabic Calligraphy Red and Gold",
     price: 0,
     description: "Textured red and black painting with large gold Arabic calligraphy and white script in the background.",
-    image: "/images/slide2.jpg",
+    image: "/images/slide3.jpg",
     category: "Calligraphy",
     medium: "Acrylic on canvas",
     orientation: "Square",
@@ -90,7 +92,7 @@ const products = [
     name: "Old Bazaar",
     price: 0,
     description: "Painting of a traditional bazaar with carved wooden balconies, a sunset sky, and people walking through the street.",
-    image: "/images/slide5.jpg",
+    image: "/images/slide4.jpg",
     category: "Landscape",
     medium: "Oil",
     orientation: "Square",
@@ -98,8 +100,16 @@ const products = [
 ];
 
 async function seed() {
+  // Accept either name so the seed works with the current .env
+  const uri = process.env.MONGODB_URI || process.env.MONGO_URI;
+
+  if (!uri) {
+    console.error("Seeding failed: MONGODB_URI is missing in ecommerce/.env");
+    process.exit(1);
+  }
+
   try {
-    await mongoose.connect(process.env.MONGO_URI);
+    await mongoose.connect(uri);
     console.log("MongoDB connected");
 
     await Product.deleteMany({});
@@ -107,6 +117,7 @@ async function seed() {
     console.log(`${products.length} products saved`);
   } catch (error) {
     console.error("Seeding failed:", error.message);
+    process.exitCode = 1;
   } finally {
     await mongoose.disconnect();
   }

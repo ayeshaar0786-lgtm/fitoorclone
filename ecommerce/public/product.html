@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Artwork | Fitoor</title>
+  <title>Product | Fitoor</title>
   <link rel="icon" href="/images/logo.png">
   <link rel="stylesheet" href="/css/style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 <body>
+
   <div class="topbar">
     <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
     <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
@@ -22,7 +23,7 @@
     <a href="/" class="logo"><img src="/images/logo.png" alt="Fitoor logo"></a>
     <nav class="main-nav" aria-label="Main navigation">
       <a href="/">Home</a>
-      <a href="/shop.html">Shop</a>
+      <a href="/shop.html" class="active">Shop</a>
       <a href="/about.html">About Us</a>
       <a href="/contact.html">Contact Us</a>
     </nav>
@@ -35,17 +36,339 @@
     <a href="/shop.html?category=Calligraphy">Calligraphy</a>
   </nav>
 
-  <main class="shop-container">
-    <div id="product-detail" class="detail">
-      <p class="empty">Loading product…</p>
+  <main class="product-page">
+    <p class="pd-crumb" id="pdCrumb"></p>
+    <p class="pd-state" id="pdLoading">Loading product…</p>
+    <p class="pd-state" id="pdError" hidden>Product not found. <a href="/shop.html" class="pd-link">Back to shop</a></p>
+
+    <div id="pdContent" hidden>
+      <section class="pd-grid">
+        <div class="pd-image">
+          <img id="pdImage" alt="">
+        </div>
+
+        <div class="pd-info">
+          <h1 id="pdName"></h1>
+          <div id="pdSummary" class="pd-summary"></div>
+          <p id="pdPrice" class="pd-price"></p>
+          <p id="pdDescription" class="pd-description"></p>
+          <ul id="pdSpecs" class="specs"></ul>
+          <div id="pdCartArea"></div>
+          <p id="pdCartMsg" class="cart-message" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section class="pd-reviews">
+        <h2 class="section-title">Customer Reviews</h2>
+
+        <div class="review-layout">
+          <div>
+            <h3 id="reviewCount" class="review-heading"></h3>
+            <div id="reviewList" class="review-list"></div>
+          </div>
+
+          <form id="reviewForm" class="review-form" autocomplete="off">
+            <h3 class="review-heading">Write a Review</h3>
+
+            <label>
+              Your name
+              <input name="name" maxlength="60" required>
+            </label>
+
+            <label>
+              Rating
+              <select name="rating" required>
+                <option value="5">5 - Excellent</option>
+                <option value="4">4 - Very good</option>
+                <option value="3">3 - Good</option>
+                <option value="2">2 - Fair</option>
+                <option value="1">1 - Poor</option>
+              </select>
+            </label>
+
+            <label>
+              Your review
+              <textarea name="comment" maxlength="1000" required></textarea>
+            </label>
+
+            <button type="submit" class="btn">Submit Review</button>
+            <p id="reviewMsg" class="review-msg" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
     </div>
   </main>
 
   <footer class="site-footer">
-    <p>© 2026 Fitoor. All rights reserved.</p>
-    <p><a href="/about.html">About Us</a> · <a href="/contact.html">Contact Us</a></p>
+    <div class="footer-top">
+
+      <div class="footer-col footer-brand">
+        <img src="/images/logo.png" alt="Fitoor logo" class="footer-logo">
+        <p class="footer-tagline">Integrating Art Into Your Life.</p>
+        <ul class="footer-contact">
+          <li><i class="fa-solid fa-location-dot"></i> Lahore, Pakistan</li>
+          <li><i class="fa-solid fa-mobile-screen"></i> Phone: 0304 567 2131</li>
+          <li><i class="fa-regular fa-envelope"></i> Email: ayeshamansoor970@gmail.com</li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Our Categories</h3>
+        <ul class="footer-links">
+          <li><a href="/shop.html?category=Paintings">Paintings</a></li>
+          <li><a href="/shop.html?category=Drawings">Drawings</a></li>
+          <li><a href="/shop.html?category=Mandalas">Mandalas</a></li>
+          <li><a href="/shop.html?category=Calligraphy">Calligraphy</a></li>
+          <li><a href="/shop.html?category=Animal%20Life">Animal Life</a></li>
+          <li><a href="/shop.html?category=Landscape">Landscape</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Useful Links</h3>
+        <ul class="footer-links">
+          <li><a href="/about.html">About Us</a></li>
+          <li><a href="/contact.html">Contact Us</a></li>
+          <li><a href="/shop.html">Shop All Artworks</a></li>
+          <li><a href="/cart.html">Your Cart</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Newsletter</h3>
+        <p class="footer-newsletter-text">Subscribe for new artworks and offers.</p>
+        <form class="footer-newsletter" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Subscribed';">
+          <input type="email" placeholder="Your email address" required aria-label="Email address">
+          <button type="submit">Sign Up</button>
+        </form>
+      </div>
+
+    </div>
+
+    <div class="footer-tags">
+      <h4 class="footer-tags-title">Tags</h4>
+      <p>
+        <a href="/shop.html?category=Paintings">Paintings</a> |
+        <a href="/shop.html?category=Drawings">Drawings</a> |
+        <a href="/shop.html?category=Mandalas">Mandalas</a> |
+        <a href="/shop.html?category=Calligraphy">Calligraphy</a> |
+        <a href="/shop.html?category=Landscape">Paintings Landscape</a> |
+        <a href="/shop.html?category=Animal%20Life">Paintings Animal Life</a> |
+        <a href="/shop.html">Buy Paintings Online</a> |
+        <a href="/shop.html">Buy Drawing Online</a> |
+        <a href="/shop.html">Buy Mandalas Online</a> |
+        <a href="/shop.html">Pakistan Art Shop</a> |
+        <a href="/shop.html">Buy Pakistani Art</a> |
+        <a href="/shop.html">Contemporary Art</a> |
+        <a href="/shop.html">Modern Art</a> |
+        <a href="/shop.html">Art in Pakistan</a>
+      </p>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 Fitoor. All rights reserved.</p>
+      <p><a href="/about.html">About Us</a> · <a href="/contact.html">Contact Us</a></p>
+    </div>
   </footer>
 
-  <script src="/js/product.js" defer></script>
+  <script>
+    (() => {
+      const CART_KEY = "fitoorCart";
+      const productId = new URLSearchParams(window.location.search).get("id");
+      const $ = (id) => document.getElementById(id);
+
+      let product = null;
+
+      const escapeHTML = (value = "") =>
+        String(value).replace(/[&<>"']/g, (c) => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        })[c]);
+
+      const stars = (value) => {
+        const full = Math.round(Number(value) || 0);
+        return "★".repeat(full) + "☆".repeat(5 - full);
+      };
+
+      const averageOf = (reviews) =>
+        reviews.length
+          ? reviews.reduce((sum, review) => sum + Number(review.rating), 0) / reviews.length
+          : 0;
+
+      const formatDate = (iso) =>
+        iso ? new Date(iso).toLocaleDateString("en-PK", { day: "numeric", month: "short", year: "numeric" }) : "";
+
+      function getCart() {
+        try {
+          const cart = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+          return Array.isArray(cart) ? cart : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function updateCartCount() {
+        const count = getCart().reduce((total, item) => total + (Number(item.quantity) || 0), 0);
+        document.querySelectorAll("[data-cart-count]").forEach((node) => {
+          node.textContent = count;
+        });
+      }
+
+      function renderProduct() {
+        document.title = `${product.name} | Fitoor`;
+        $("pdCrumb").innerHTML = `<a href="/">Home</a> / <a href="/shop.html">Shop</a> / ${escapeHTML(product.name)}`;
+        $("pdImage").src = product.image;
+        $("pdImage").alt = product.name;
+        $("pdName").textContent = product.name;
+        $("pdDescription").textContent = product.description || "";
+
+        const price = Number(product.price) || 0;
+        if (price === 0) {
+          $("pdPrice").innerHTML = `<span class="new-price">Price on request</span>`;
+          $("pdCartArea").innerHTML = `<a href="/contact.html" class="btn">Contact Us for Price</a>`;
+        } else {
+          const discounted = Math.round(price * 0.8);
+          $("pdPrice").innerHTML =
+            `<span class="old-price">PKR ${price.toLocaleString("en-PK")}</span>` +
+            `<span class="new-price">PKR ${discounted.toLocaleString("en-PK")}</span>`;
+          $("pdCartArea").innerHTML = `<button type="button" class="btn" id="pdAddBtn">Add to Cart</button>`;
+        }
+
+        const specs = [
+          ["Category", product.category],
+          ["Subcategory", product.subcategory],
+          ["Medium", product.medium],
+          ["Orientation", product.orientation],
+          ["Size", product.size],
+          ["Weight", product.weight],
+          ["Frame", product.frame],
+          ["Dimension", product.dimension],
+        ].filter(([, value]) => value);
+
+        $("pdSpecs").innerHTML = specs
+          .map(([label, value]) => `<li><strong>${label}:</strong> ${escapeHTML(value)}</li>`)
+          .join("");
+      }
+
+      function renderSummary() {
+        const reviews = product.reviews || [];
+        const average = averageOf(reviews);
+
+        $("pdSummary").innerHTML = reviews.length
+          ? `<span class="stars" aria-label="${average.toFixed(1)} out of 5">${stars(average)}</span>` +
+            `<span class="rating-text">${average.toFixed(1)} (${reviews.length} ${reviews.length === 1 ? "review" : "reviews"})</span>`
+          : `<span class="rating-text">No reviews yet</span>`;
+      }
+
+      function renderReviews() {
+        const reviews = [...(product.reviews || [])].reverse();
+        $("reviewCount").textContent = `Reviews (${reviews.length})`;
+
+        $("reviewList").innerHTML = reviews.length
+          ? reviews
+              .map(
+                (review) => `
+                  <article class="review-card">
+                    <div class="review-card-head">
+                      <strong>${escapeHTML(review.name)}</strong>
+                      <span class="stars">${stars(review.rating)}</span>
+                      <span class="rating-text">${formatDate(review.createdAt)}</span>
+                    </div>
+                    <p>${escapeHTML(review.comment)}</p>
+                  </article>`
+              )
+              .join("")
+          : `<p class="review-empty">No reviews yet. Be the first to review this artwork.</p>`;
+      }
+
+      function addToCart() {
+        const cart = getCart();
+        const id = String(product._id);
+        const original = Number(product.price) || 0;
+        const existing = cart.find((item) => String(item.id) === id);
+
+        if (existing) {
+          existing.quantity = (Number(existing.quantity) || 0) + 1;
+        } else {
+          cart.push({
+            id,
+            name: product.name,
+            image: product.image,
+            originalPrice: original,
+            price: Math.round(original * 0.8),
+            quantity: 1,
+          });
+        }
+
+        localStorage.setItem(CART_KEY, JSON.stringify(cart));
+        updateCartCount();
+        $("pdCartMsg").textContent = `${product.name} added to your cart.`;
+      }
+
+      function showError() {
+        $("pdLoading").hidden = true;
+        $("pdError").hidden = false;
+      }
+
+      async function load() {
+        if (!productId) return showError();
+
+        try {
+          const response = await fetch(`/api/products/${encodeURIComponent(productId)}`);
+          if (!response.ok) throw new Error(`Request failed (${response.status})`);
+
+          product = await response.json();
+          $("pdLoading").hidden = true;
+          $("pdContent").hidden = false;
+
+          renderProduct();
+          renderSummary();
+          renderReviews();
+        } catch (error) {
+          console.error("Product page error:", error);
+          showError();
+        }
+      }
+
+      $("pdCartArea").addEventListener("click", (event) => {
+        if (event.target.closest("#pdAddBtn")) addToCart();
+      });
+
+      $("reviewForm").addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const form = event.currentTarget;
+        const button = form.querySelector("button[type='submit']");
+        const data = Object.fromEntries(new FormData(form));
+
+        button.disabled = true;
+        $("reviewMsg").textContent = "Submitting…";
+
+        try {
+          const response = await fetch(`/api/products/${encodeURIComponent(productId)}/reviews`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data),
+          });
+
+          const result = await response.json();
+          if (!response.ok) throw new Error(result.message || "Could not submit review.");
+
+          product = result;
+          renderSummary();
+          renderReviews();
+          form.reset();
+          $("reviewMsg").textContent = "Thank you! Your review has been added.";
+        } catch (error) {
+          $("reviewMsg").textContent = error.message;
+        } finally {
+          button.disabled = false;
+        }
+      });
+
+      updateCartCount();
+      load();
+    })();
+  </script>
+
 </body>
 </html>

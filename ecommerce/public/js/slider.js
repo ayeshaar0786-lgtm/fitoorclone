@@ -1,36 +1,68 @@
-const slides = document.querySelectorAll(".hero-slider .slide");
-const dotsWrap = document.querySelector(".hero-slider .dots");
-const prevBtn = document.getElementById("prevBtn");
-const nextBtn = document.getElementById("nextBtn");
-const INTERVAL = 6000;
+(() => {
+  const INTERVAL = 6000;
 
-let current = 0;
-let timer;
+  const slider = document.querySelector(".hero-slider");
+  if (!slider) return;
 
-slides.forEach((_, i) => {
-  const dot = document.createElement("button");
-  dot.className = "dot" + (i === 0 ? " active" : "");
-  dot.setAttribute("aria-label", "Show slide " + (i + 1));
-  dot.addEventListener("click", () => { show(i); restart(); });
-  dotsWrap.appendChild(dot);
-});
+  const slides = Array.from(slider.querySelectorAll(".slide"));
+  const dotsWrap = slider.querySelector(".dots");
+  const prevBtn = slider.querySelector(".slider-btn.prev");
+  const nextBtn = slider.querySelector(".slider-btn.next");
 
-const dots = dotsWrap.querySelectorAll(".dot");
+  if (!slides.length || !dotsWrap) return;
 
-function show(index) {
-  slides[current].classList.remove("active");
-  dots[current].classList.remove("active");
-  current = (index + slides.length) % slides.length;
-  slides[current].classList.add("active");
-  dots[current].classList.add("active");
-}
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-function restart() {
-  clearInterval(timer);
-  timer = setInterval(() => show(current + 1), INTERVAL);
-}
+  // Start on whichever slide already has "active" in the HTML
+  let current = Math.max(0, slides.findIndex((s) => s.classList.contains("active")));
+  let timer = null;
+  let paused = false;
 
-prevBtn.addEventListener("click", () => { show(current - 1); restart(); });
-nextBtn.addEventListener("click", () => { show(current + 1); restart(); });
+  // Build one dot per slide
+  const dots = slides.map((_, i) => {
+    const dot = document.createElement("button");
+    dot.type = "button";
+    dot.className = "dot";
+    dot.setAttribute("aria-label", `Show slide ${i + 1}`);
+    dot.addEventListener("click", () => goTo(i));
+    dotsWrap.appendChild(dot);
+    return dot;
+  });
 
-restart();
+  function render() {
+    slides.forEach((slide, i) => {
+      const isActive = i === current;
+      slide.classList.toggle("active", isActive);
+      dots[i].classList.toggle("active", isActive);
+      slide.setAttribute("aria-hidden", String(!isActive));
+    });
+  }
+
+  function goTo(index) {
+    current = (index + slides.length) % slides.length;
+    render();
+    restartTimer();
+  }
+
+  function restartTimer() {
+    clearInterval(timer);
+    if (reduceMotion || paused) return;
+    timer = setInterval(() => goTo(current + 1), INTERVAL);
+  }
+
+  prevBtn?.addEventListener("click", () => goTo(current - 1));
+  nextBtn?.addEventListener("click", () => goTo(current + 1));
+
+  // Pause while the mouse is over the slider
+  slider.addEventListener("mouseenter", () => {
+    paused = true;
+    clearInterval(timer);
+  });
+  slider.addEventListener("mouseleave", () => {
+    paused = false;
+    restartTimer();
+  });
+
+  render();
+  restartTimer();
+})();

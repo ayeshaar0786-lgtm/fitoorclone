@@ -7,8 +7,10 @@
   <link rel="icon" href="/images/logo.png">
   <link rel="stylesheet" href="/css/style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel:wght@600;700&family=Montserrat:wght@400;800&family=Oswald:wght@600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
 </head>
 <body>
+
   <div class="topbar">
     <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
     <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
@@ -36,32 +38,88 @@
   </nav>
 
   <main>
+    <!-- Home slider: 5 slides -->
     <section class="hero-slider" aria-label="Featured artwork">
-      <div class="slide active" style="--bg:url('/images/slide1.jpg')">
-        <img src="/images/slide1.jpg" alt="Sailboat at sunset">
+
+      <!-- Slide 1: welcome. Playfair Display, white. Circles drop in from top and bottom -->
+      <div class="slide s1 active">
+        <div class="slide-text">
+          <p class="welcome-line">PAKISTAN'S FIRST ART MARKETPLACE</p>
+          <h2>WELCOME<br>TO FITOOR</h2>
+          <p class="welcome-tag">Pakistan's first art website</p>
+          <div class="slide-buy">
+            <a href="/shop.html" class="buy-btn">SHOP NOW</a>
+          </div>
+        </div>
+        <div class="slide-collage">
+          <img class="collage-back" src="/images/slide1.jpg" alt="Sailboat at sunset">
+          <img class="collage-front" src="/images/slide2.jpg" alt="Islamic calligraphy artwork">
+        </div>
       </div>
-      <div class="slide" style="--bg:url('/images/slide2.jpg')">
-        <img src="/images/slide2.jpg" alt="Arabic calligraphy in red and gold">
+
+      <!-- Slide 2: calligraphy. Cinzel, gold on maroon. Text blurs in, photo slides from right -->
+      <div class="slide s2">
+        <div class="slide-text">
+          <p class="collection-label">FITOOR FEATURED COLLECTION</p>
+          <h2>ISLAMIC<br>ART</h2>
+          <div class="slide-buy">
+            <a href="/shop.html?category=Calligraphy" class="buy-btn">BUY NOW</a>
+            <p class="price"><small>FROM</small>PKR 599</p>
+          </div>
+        </div>
+        <img class="slide-photo" src="/images/slide3.jpg" alt="Arabic calligraphy in red and gold">
       </div>
-      <div class="slide" style="--bg:url('/images/slide3.jpg')">
-        <img src="/images/slide3.jpg" alt="Floral artwork">
+
+      <!-- Slide 3: city. Oswald, orange and gold. Text on the right, photo on the left -->
+      <div class="slide s3">
+        <div class="slide-text">
+          <p class="collection-label">FITOOR FEATURED COLLECTION</p>
+          <h2>OLD<br>CITIES</h2>
+          <div class="slide-buy">
+            <a href="/shop.html?category=Paintings" class="buy-btn">BUY NOW</a>
+            <p class="price"><small>FROM</small>PKR 599</p>
+          </div>
+        </div>
+        <img class="slide-photo" src="/images/slide4.jpg" alt="Old bazaar painting">
       </div>
-      <div class="slide" style="--bg:url('/images/slide4.jpg')">
-        <img src="/images/slide4.jpg" alt="Woman looking into a mirror">
+
+      <!-- Slide 4: phone case. Montserrat, purple and white. Photo flips in -->
+      <div class="slide s4">
+        <div class="slide-text">
+          <p class="collection-label">FITOOR FEATURED COLLECTION</p>
+          <h2>PHONE<br>CASES</h2>
+          <div class="slide-buy">
+            <a href="/shop.html?category=Paintings" class="buy-btn">BUY NOW</a>
+            <p class="price"><small>FROM</small>PKR 899</p>
+          </div>
+        </div>
+        <img class="slide-photo" src="/images/slide5.jpg" alt="Phone case">
       </div>
-      <div class="slide" style="--bg:url('/images/slide5.jpg')">
-        <img src="/images/slide5.jpg" alt="Old bazaar painting">
+
+      <!-- Slide 5: sailboat board. Bebas Neue, blue and gold. Photo drops in tilted -->
+      <div class="slide s5">
+        <div class="slide-text">
+          <p class="collection-label">FITOOR FEATURED COLLECTION</p>
+          <h2>OF SEAS<br>AND SKIES</h2>
+          <div class="slide-buy">
+            <a href="/shop.html" class="buy-btn">BUY NOW</a>
+            <p class="price"><small>FROM</small>PKR 599</p>
+          </div>
+        </div>
+        <img class="slide-photo" src="/images/slide6.jpg" alt="Sailboat painting">
       </div>
+
       <button class="slider-btn prev" id="prevBtn" type="button" aria-label="Previous slide">&#10094;</button>
       <button class="slider-btn next" id="nextBtn" type="button" aria-label="Next slide">&#10095;</button>
       <div class="dots"></div>
     </section>
 
+    <!-- Categories (photo paths from seed/product.js) -->
     <section class="section">
       <h1 class="section-title">Explore Our Art</h1>
       <div class="cat-grid">
         <a class="cat-card" href="/shop.html?category=Paintings">
-          <img src="/images/photo4.jpg" alt="Paintings">
+          <img src="/images/photo2.jpg" alt="Paintings">
           <span>Paintings</span>
         </a>
         <a class="cat-card" href="/shop.html?category=Calligraphy">
@@ -79,25 +137,121 @@
       </div>
     </section>
 
+    <!-- Featured products: slider cards first, then database products (photo paths from seed/product.js) -->
     <section class="section">
       <h2 class="section-title">Featured Artworks</h2>
       <div id="featured" class="product-grid">
-        <p class="empty">Loading products…</p>
+
+        <article class="product-card">
+          <div class="img-wrap"><img src="/images/slide6.jpg" alt="Sailboat painting"></div>
+          <h3>Of Seas and Skies</h3>
+          <p class="price"><span class="new-price">Price on request</span></p>
+          <a href="/shop.html" class="btn">View Details</a>
+        </article>
+
+        <article class="product-card">
+          <div class="img-wrap"><img src="/images/slide3.jpg" alt="Arabic calligraphy in red and gold"></div>
+          <h3>Islamic Art</h3>
+          <p class="price"><span class="new-price">Price on request</span></p>
+          <a href="/shop.html?category=Calligraphy" class="btn">View Details</a>
+        </article>
+
+        <article class="product-card">
+          <div class="img-wrap"><img src="/images/slide4.jpg" alt="Old bazaar painting"></div>
+          <h3>Old Cities</h3>
+          <p class="price"><span class="new-price">Price on request</span></p>
+          <a href="/shop.html?category=Paintings" class="btn">View Details</a>
+        </article>
+
       </div>
       <p class="center"><a href="/shop.html" class="btn">View All Artworks</a></p>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p>© 2026 Fitoor. All rights reserved.</p>
-    <p><a href="/about.html">About Us</a> · <a href="/contact.html">Contact Us</a></p>
+    <div class="footer-top">
+
+      <div class="footer-col footer-brand">
+        <img src="/images/logo.png" alt="Fitoor logo" class="footer-logo">
+        <p class="footer-tagline">Integrating Art Into Your Life.</p>
+        <ul class="footer-contact">
+          <li><i class="fa-solid fa-location-dot"></i> Lahore, Pakistan</li>
+          <li><i class="fa-solid fa-mobile-screen"></i> Phone: 0304 567 2131</li>
+          <li><i class="fa-regular fa-envelope"></i> Email: ayeshamansoor970@gmail.com</li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Our Categories</h3>
+        <ul class="footer-links">
+          <li><a href="/shop.html?category=Paintings">Paintings</a></li>
+          <li><a href="/shop.html?category=Drawings">Drawings</a></li>
+          <li><a href="/shop.html?category=Mandalas">Mandalas</a></li>
+          <li><a href="/shop.html?category=Calligraphy">Calligraphy</a></li>
+          <li><a href="/shop.html?category=Animal%20Life">Animal Life</a></li>
+          <li><a href="/shop.html?category=Landscape">Landscape</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Useful Links</h3>
+        <ul class="footer-links">
+          <li><a href="/about.html">About Us</a></li>
+          <li><a href="/contact.html">Contact Us</a></li>
+          <li><a href="/shop.html">Shop All Artworks</a></li>
+          <li><a href="/cart.html">Your Cart</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Newsletter</h3>
+        <p class="footer-newsletter-text">Subscribe for new artworks and offers.</p>
+        <form class="footer-newsletter" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Subscribed';">
+          <input type="email" placeholder="Your email address" required aria-label="Email address">
+          <button type="submit">Sign Up</button>
+        </form>
+      </div>
+
+    </div>
+
+    <div class="footer-tags">
+      <h4 class="footer-tags-title">Tags</h4>
+      <p>
+        <a href="/shop.html?category=Paintings">Paintings</a> |
+        <a href="/shop.html?category=Drawings">Drawings</a> |
+        <a href="/shop.html?category=Mandalas">Mandalas</a> |
+        <a href="/shop.html?category=Calligraphy">Calligraphy</a> |
+        <a href="/shop.html?category=Landscape">Paintings Landscape</a> |
+        <a href="/shop.html?category=Animal%20Life">Paintings Animal Life</a> |
+        <a href="/shop.html">Buy Paintings Online</a> |
+        <a href="/shop.html">Buy Drawing Online</a> |
+        <a href="/shop.html">Buy Mandalas Online</a> |
+        <a href="/shop.html">Pakistan Art Shop</a> |
+        <a href="/shop.html">Buy Pakistani Art</a> |
+        <a href="/shop.html">Contemporary Art</a> |
+        <a href="/shop.html">Modern Art</a> |
+        <a href="/shop.html">Art in Pakistan</a>
+      </p>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 Fitoor. All rights reserved.</p>
+      <p><a href="/about.html">About Us</a> · <a href="/contact.html">Contact Us</a></p>
+    </div>
   </footer>
 
   <script src="/js/slider.js" defer></script>
+
   <script>
     (() => {
       const CART_KEY = "fitoorCart";
       const featured = document.getElementById("featured");
+      const productsById = new Map();
+
+      const escapeHTML = (value = "") =>
+        String(value).replace(/[&<>"']/g, (c) => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        })[c]);
 
       function getCart() {
         try {
@@ -109,26 +263,32 @@
       }
 
       function updateCartCount() {
-        const count = getCart().reduce(
-          (total, item) => total + (Number(item.quantity) || 0),
-          0
-        );
+        const count = getCart().reduce((total, item) => total + (Number(item.quantity) || 0), 0);
         document.querySelectorAll("[data-cart-count]").forEach((node) => {
           node.textContent = count;
         });
-      }
-
-      function escapeHTML(value = "") {
-        return String(value).replace(/[&<>"']/g, (character) => ({
-          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-        })[character]);
       }
 
       function renderCard(product) {
         const id = String(product._id || product.id || "");
         const name = escapeHTML(product.name || "Artwork");
         const image = escapeHTML(product.image || "/images/logo.png");
-        const original = Number(product.price) || 20000;
+        const original = Number(product.price) || 0;
+
+        // No price in the database: show "Price on request" and no cart button
+        if (original === 0) {
+          return `
+            <article class="product-card">
+              <a href="/product.html?id=${encodeURIComponent(id)}">
+                <div class="img-wrap">
+                  <img src="${image}" alt="${name}" loading="lazy">
+                </div>
+                <h3>${name}</h3>
+              </a>
+              <p class="price"><span class="new-price">Price on request</span></p>
+            </article>`;
+        }
+
         const price = Math.round(original * 0.8);
 
         return `
@@ -152,7 +312,7 @@
       function addToCart(product) {
         const cart = getCart();
         const id = String(product._id || product.id);
-        const original = Number(product.price) || 20000;
+        const original = Number(product.price) || 0;
         const existing = cart.find((item) => String(item.id) === id);
 
         if (existing) {
@@ -172,38 +332,50 @@
         updateCartCount();
       }
 
-      updateCartCount();
+      // One click handler for all "Add to Cart" buttons in the grid
+      featured.addEventListener("click", (event) => {
+        const button = event.target.closest(".featured-add");
+        if (!button) return;
 
-      fetch("/api/products")
-        .then((response) => {
-          if (!response.ok) throw new Error(`Request failed (${response.status})`);
-          return response.json();
-        })
-        .then((data) => {
-          const products = Array.isArray(data) ? data : (data.products || []);
-          const items = products.slice(0, 4);
-          featured.innerHTML = items.length
-            ? items.map(renderCard).join("")
-            : "<p class='empty'>No products available yet.</p>";
+        const product = productsById.get(button.dataset.id);
+        if (!product) return;
 
-          featured.querySelectorAll(".featured-add").forEach((button) => {
-            button.addEventListener("click", () => {
-              const product = items.find(
-                (item) => String(item._id || item.id) === button.dataset.id
-              );
-              if (!product) return;
-              addToCart(product);
-              button.nextElementSibling.textContent =
-                `${product.name || "Artwork"} added to your cart.`;
+        addToCart(product);
+        button.nextElementSibling.textContent = `${product.name || "Artwork"} added to your cart.`;
+      });
+
+      function loadFeatured() {
+        fetch("/api/products")
+          .then((response) => {
+            if (!response.ok) throw new Error(`Request failed (${response.status})`);
+            return response.json();
+          })
+          .then((data) => {
+            const products = Array.isArray(data) ? data : (data.products || []);
+
+            // Skip database products whose photo is already shown in the static cards above
+            const shownImages = new Set(
+              Array.from(featured.querySelectorAll("img")).map((img) => img.getAttribute("src"))
+            );
+            const extra = products.filter((product) => !shownImages.has(product.image));
+
+            extra.forEach((product) => {
+              productsById.set(String(product._id || product.id), product);
             });
+
+            if (extra.length) {
+              featured.insertAdjacentHTML("beforeend", extra.map(renderCard).join(""));
+            }
+          })
+          .catch((error) => {
+            console.error("Featured products error:", error);
           });
-        })
-        .catch((error) => {
-          console.error("Featured products error:", error);
-          featured.innerHTML =
-            "<p class='empty'>Products could not load. Please check the server.</p>";
-        });
+      }
+
+      updateCartCount();
+      loadFeatured();
     })();
   </script>
+
 </body>
 </html>

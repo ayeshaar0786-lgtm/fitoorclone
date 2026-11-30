@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>About Us | Fitoor</title>
   <link rel="icon" href="/images/logo.png">
   <link rel="stylesheet" href="/css/style.css">
@@ -11,16 +11,17 @@
 <body>
 
   <div class="topbar">
-    <a href="https://www.facebook.com/" target="_blank" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-    <a href="https://twitter.com/" target="_blank" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
-    <a href="https://www.linkedin.com/" target="_blank" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-    <a href="https://www.pinterest.com/YOUR_PINTEREST" target="_blank" aria-label="Pinterest"><i class="fa-brands fa-pinterest-p"></i></a>
-    <a href="https://wa.me/YOUR_NUMBER" target="_blank" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+    <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+    <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+    <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+    <a href="https://www.pinterest.com/" target="_blank" rel="noopener noreferrer" aria-label="Pinterest"><i class="fa-brands fa-pinterest-p"></i></a>
+    <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+    <a href="/cart.html">Cart (<span data-cart-count>0</span>)</a>
   </div>
 
   <header class="site-header">
     <a href="/" class="logo"><img src="/images/logo.png" alt="Fitoor logo"></a>
-    <nav class="main-nav">
+    <nav class="main-nav" aria-label="Main navigation">
       <a href="/">Home</a>
       <a href="/shop.html">Shop</a>
       <a href="/about.html" class="active">About Us</a>
@@ -28,7 +29,7 @@
     </nav>
   </header>
 
-  <nav class="category-nav">
+  <nav class="category-nav" aria-label="Art categories">
     <a href="/shop.html?category=Paintings">Paintings</a>
     <a href="/shop.html?category=Drawings">Drawings</a>
     <a href="/shop.html?category=Mandalas">Mandalas</a>
@@ -37,16 +38,114 @@
 
   <main class="content">
     <h1>About Fitoor</h1>
-    <p>Fitoor is Pakistan's art store, bringing original hand-painted artworks from local artists into homes and offices.</p>
-    <p>Every painting is unique. Each piece is shown with its size, medium and details so you can choose with confidence.</p>
-    <p>Our aim is to make original art easy to find, and to support the artists who create it.</p>
-    <p><a href="/shop.html" class="btn">Browse the Collection</a></p>
+
+    <p>
+      Fitoor is Pakistan's first art marketplace. We bring paintings, drawings, calligraphy,
+      and mandalas from artists across Pakistan to people who want art in their homes and offices.
+    </p>
+
+    <p>
+      Our name, Fitoor, means a natural and pure feeling. Our goal is simple: to make
+      original art easy to find, easy to buy, and a part of everyday life.
+    </p>
+
+    <p>
+      Every artwork in our collection is chosen for its quality and its story. If you have
+      a question about a piece, or want a custom work, <a href="/contact.html" class="pd-link">contact us</a>.
+    </p>
   </main>
 
   <footer class="site-footer">
-    <p>© 2026 Fitoor. All rights reserved.</p>
-    <p><a href="/about.html">About Us</a> · <a href="/contact.html">Contact Us</a></p>
+    <div class="footer-top">
+
+      <div class="footer-col footer-brand">
+        <img src="/images/logo.png" alt="Fitoor logo" class="footer-logo">
+        <p class="footer-tagline">Integrating Art Into Your Life.</p>
+        <ul class="footer-contact">
+          <li><i class="fa-solid fa-location-dot"></i> Lahore, Pakistan</li>
+          <li><i class="fa-solid fa-mobile-screen"></i> Phone: 0304 567 2131</li>
+          <li><i class="fa-regular fa-envelope"></i> Email: ayeshamansoor970@gmail.com</li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Our Categories</h3>
+        <ul class="footer-links">
+          <li><a href="/shop.html?category=Paintings">Paintings</a></li>
+          <li><a href="/shop.html?category=Drawings">Drawings</a></li>
+          <li><a href="/shop.html?category=Mandalas">Mandalas</a></li>
+          <li><a href="/shop.html?category=Calligraphy">Calligraphy</a></li>
+          <li><a href="/shop.html?category=Animal%20Life">Animal Life</a></li>
+          <li><a href="/shop.html?category=Landscape">Landscape</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Useful Links</h3>
+        <ul class="footer-links">
+          <li><a href="/about.html">About Us</a></li>
+          <li><a href="/contact.html">Contact Us</a></li>
+          <li><a href="/shop.html">Shop All Artworks</a></li>
+          <li><a href="/cart.html">Your Cart</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Newsletter</h3>
+        <p class="footer-newsletter-text">Subscribe for new artworks and offers.</p>
+        <form class="footer-newsletter" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Subscribed';">
+          <input type="email" placeholder="Your email address" required aria-label="Email address">
+          <button type="submit">Sign Up</button>
+        </form>
+      </div>
+
+    </div>
+
+    <div class="footer-tags">
+      <h4 class="footer-tags-title">Tags</h4>
+      <p>
+        <a href="/shop.html?category=Paintings">Paintings</a> |
+        <a href="/shop.html?category=Drawings">Drawings</a> |
+        <a href="/shop.html?category=Mandalas">Mandalas</a> |
+        <a href="/shop.html?category=Calligraphy">Calligraphy</a> |
+        <a href="/shop.html?category=Landscape">Paintings Landscape</a> |
+        <a href="/shop.html?category=Animal%20Life">Paintings Animal Life</a> |
+        <a href="/shop.html">Buy Paintings Online</a> |
+        <a href="/shop.html">Buy Drawing Online</a> |
+        <a href="/shop.html">Buy Mandalas Online</a> |
+        <a href="/shop.html">Pakistan Art Shop</a> |
+        <a href="/shop.html">Buy Pakistani Art</a> |
+        <a href="/shop.html">Contemporary Art</a> |
+        <a href="/shop.html">Modern Art</a> |
+        <a href="/shop.html">Art in Pakistan</a>
+      </p>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 Fitoor. All rights reserved.</p>
+      <p><a href="/about.html">About Us</a> · <a href="/contact.html">Contact Us</a></p>
+    </div>
   </footer>
+
+  <script>
+    (() => {
+      const CART_KEY = "fitoorCart";
+
+      function getCart() {
+        try {
+          const cart = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+          return Array.isArray(cart) ? cart : [];
+        } catch {
+          return [];
+        }
+      }
+
+      const count = getCart().reduce((total, item) => total + (Number(item.quantity) || 0), 0);
+      document.querySelectorAll("[data-cart-count]").forEach((node) => {
+        node.textContent = count;
+      });
+    })();
+  </script>
 
 </body>
 </html>

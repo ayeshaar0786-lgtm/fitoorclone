@@ -8,7 +8,7 @@ module.exports = async function handler(req, res) {
 
     const { id } = req.query;
 
-    if (!mongoose.isValidObjectId(id)) {
+    if (!mongoose.Types.ObjectId.isValid(id)) {
       return res.status(400).json({ message: "Invalid product ID." });
     }
 
@@ -21,6 +21,10 @@ module.exports = async function handler(req, res) {
     }
 
     if (req.method === "PUT") {
+      if (!req.body || typeof req.body !== "object") {
+        return res.status(400).json({ message: "Product data is required." });
+      }
+
       const product = await Product.findByIdAndUpdate(id, req.body, {
         new: true,
         runValidators: true,

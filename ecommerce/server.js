@@ -2,8 +2,8 @@ const express = require("express");
 const path = require("path");
 require("dotenv").config({ path: path.join(__dirname, ".env") });
 
-const connectDB = require("./config/db");
-const productRoutes = require("./routes/productRoutes");
+const productsHandler = require("./api/products/products.js");
+const productByIdHandler = require("./api/products/[id].js");
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -12,33 +12,13 @@ const PORT = process.env.PORT || 5000;
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// --- Database: connect once, reuse everywhere ---
-let dbPromise;
-
-function ensureDatabase() {
-  if (!dbPromise) {
-    dbPromise = connectDB().catch((error) => {
-      // Let next request retry if first connect fails
-      dbPromise = null;
-      throw error;
-    });
-  }
-  return dbPromise;
-}
-
-// Block /api until DB is ready
-app.use("/api", async (req, res, next) => {
-  try {
-    await ensureDatabase();
-    next();
-  } catch (error) {
-    console.error("Database connection error:", error.message);
-    res.status(503).json({ message: "Database is unavailable." });
-  }
-});
-
 // --- API Routes ---
-app.use("/api/products", productRoutes);
+app.all("/api/products", (req, res) => productsHandler(req, res));
+
+app.all("/api/products/:id", (req, res) => {
+  req.query.id = req.params.id;
+  return productByIdHandler(req, res);
+});
 
 // Unknown API route
 app.use("/api", (req, res) => {
@@ -58,18 +38,11 @@ app.use((req, res) => {
 });
 
 // --- Start Server ---
-// On Vercel, just export app. Locally, connect + listen.
+// On Vercel, just export app. Locally, listen on PORT.
 if (!process.env.VERCEL) {
-  ensureDatabase()
-    .then(() => {
-      app.listen(PORT, () => {
-        console.log(`Server running at http://localhost:${PORT}`);
-      });
-    })
-    .catch((error) => {
-      console.error("Failed to start server:", error.message);
-      process.exit(1);
-    });
+  app.listen(PORT, () => {
+    console.log(`Server running at http://localhost:${PORT}`);
+  });
 }
 
 module.exports = app;

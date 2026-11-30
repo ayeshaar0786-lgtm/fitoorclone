@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 <body>
+
   <div class="topbar">
     <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
     <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
@@ -35,19 +36,251 @@
     <a href="/shop.html?category=Calligraphy">Calligraphy</a>
   </nav>
 
-  <main class="shop-container">
-    <h1 id="shop-title" class="page-title">Shop</h1>
-    <div id="filter-bar" class="filter-bar" aria-label="Filter products"></div>
-    <div id="product-grid" class="product-grid">
-      <p class="empty">Loading products…</p>
+  <main>
+    <h1 class="page-title">Shop All Artworks</h1>
+
+    <div class="shop-container">
+      <div id="filterBar" class="filter-bar"></div>
+      <p id="shopStatus" class="empty">Loading products…</p>
+      <div id="shopGrid" class="product-grid"></div>
     </div>
   </main>
 
   <footer class="site-footer">
-    <p>© 2026 Fitoor. All rights reserved.</p>
-    <p><a href="/about.html">About Us</a> · <a href="/contact.html">Contact Us</a></p>
+    <div class="footer-top">
+
+      <div class="footer-col footer-brand">
+        <img src="/images/logo.png" alt="Fitoor logo" class="footer-logo">
+        <p class="footer-tagline">Integrating Art Into Your Life.</p>
+        <ul class="footer-contact">
+          <li><i class="fa-solid fa-location-dot"></i> Lahore, Pakistan</li>
+          <li><i class="fa-solid fa-mobile-screen"></i> Phone: 0304 567 2131</li>
+          <li><i class="fa-regular fa-envelope"></i> Email: ayeshamansoor970@gmail.com</li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Our Categories</h3>
+        <ul class="footer-links">
+          <li><a href="/shop.html?category=Paintings">Paintings</a></li>
+          <li><a href="/shop.html?category=Drawings">Drawings</a></li>
+          <li><a href="/shop.html?category=Mandalas">Mandalas</a></li>
+          <li><a href="/shop.html?category=Calligraphy">Calligraphy</a></li>
+          <li><a href="/shop.html?category=Animal%20Life">Animal Life</a></li>
+          <li><a href="/shop.html?category=Landscape">Landscape</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Useful Links</h3>
+        <ul class="footer-links">
+          <li><a href="/about.html">About Us</a></li>
+          <li><a href="/contact.html">Contact Us</a></li>
+          <li><a href="/shop.html">Shop All Artworks</a></li>
+          <li><a href="/cart.html">Your Cart</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Newsletter</h3>
+        <p class="footer-newsletter-text">Subscribe for new artworks and offers.</p>
+        <form class="footer-newsletter" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Subscribed';">
+          <input type="email" placeholder="Your email address" required aria-label="Email address">
+          <button type="submit">Sign Up</button>
+        </form>
+      </div>
+
+    </div>
+
+    <div class="footer-tags">
+      <h4 class="footer-tags-title">Tags</h4>
+      <p>
+        <a href="/shop.html?category=Paintings">Paintings</a> |
+        <a href="/shop.html?category=Drawings">Drawings</a> |
+        <a href="/shop.html?category=Mandalas">Mandalas</a> |
+        <a href="/shop.html?category=Calligraphy">Calligraphy</a> |
+        <a href="/shop.html?category=Landscape">Paintings Landscape</a> |
+        <a href="/shop.html?category=Animal%20Life">Paintings Animal Life</a> |
+        <a href="/shop.html">Buy Paintings Online</a> |
+        <a href="/shop.html">Buy Drawing Online</a> |
+        <a href="/shop.html">Buy Mandalas Online</a> |
+        <a href="/shop.html">Pakistan Art Shop</a> |
+        <a href="/shop.html">Buy Pakistani Art</a> |
+        <a href="/shop.html">Contemporary Art</a> |
+        <a href="/shop.html">Modern Art</a> |
+        <a href="/shop.html">Art in Pakistan</a>
+      </p>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 Fitoor. All rights reserved.</p>
+      <p><a href="/about.html">About Us</a> · <a href="/contact.html">Contact Us</a></p>
+    </div>
   </footer>
 
-  <script src="/js/shop.js" defer></script>
+  <script>
+    (() => {
+      const CART_KEY = "fitoorCart";
+      const filterBar = document.getElementById("filterBar");
+      const grid = document.getElementById("shopGrid");
+      const statusEl = document.getElementById("shopStatus");
+      const productsById = new Map();
+
+      let products = [];
+      let activeCategory = new URLSearchParams(window.location.search).get("category") || "All";
+
+      const escapeHTML = (value = "") =>
+        String(value).replace(/[&<>"']/g, (c) => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        })[c]);
+
+      function getCart() {
+        try {
+          const cart = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+          return Array.isArray(cart) ? cart : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function updateCartCount() {
+        const count = getCart().reduce((total, item) => total + (Number(item.quantity) || 0), 0);
+        document.querySelectorAll("[data-cart-count]").forEach((node) => {
+          node.textContent = count;
+        });
+      }
+
+      function showStatus(text) {
+        statusEl.textContent = text || "";
+        statusEl.style.display = text ? "" : "none";
+      }
+
+      function renderCard(product) {
+        const id = String(product._id || product.id || "");
+        const name = escapeHTML(product.name || "Artwork");
+        const image = escapeHTML(product.image || "/images/logo.png");
+        const original = Number(product.price) || 0;
+
+        if (original === 0) {
+          return `
+            <article class="product-card">
+              <a href="/product.html?id=${encodeURIComponent(id)}">
+                <div class="img-wrap"><img src="${image}" alt="${name}" loading="lazy"></div>
+                <h3>${name}</h3>
+              </a>
+              <p class="price"><span class="new-price">Price on request</span></p>
+            </article>`;
+        }
+
+        const price = Math.round(original * 0.8);
+
+        return `
+          <article class="product-card">
+            <a href="/product.html?id=${encodeURIComponent(id)}">
+              <div class="img-wrap">
+                <img src="${image}" alt="${name}" loading="lazy">
+                <span class="badge">20% OFF</span>
+              </div>
+              <h3>${name}</h3>
+            </a>
+            <p class="price">
+              <span class="old-price">PKR ${original.toLocaleString("en-PK")}</span>
+              <span class="new-price">PKR ${price.toLocaleString("en-PK")}</span>
+            </p>
+            <button class="btn featured-add" type="button" data-id="${escapeHTML(id)}">Add to Cart</button>
+            <p class="cart-message" role="status" aria-live="polite"></p>
+          </article>`;
+      }
+
+      function addToCart(product) {
+        const cart = getCart();
+        const id = String(product._id || product.id);
+        const original = Number(product.price) || 0;
+        const existing = cart.find((item) => String(item.id) === id);
+
+        if (existing) {
+          existing.quantity = (Number(existing.quantity) || 0) + 1;
+        } else {
+          cart.push({
+            id,
+            name: product.name || "Artwork",
+            image: product.image || "",
+            originalPrice: original,
+            price: Math.round(original * 0.8),
+            quantity: 1
+          });
+        }
+
+        localStorage.setItem(CART_KEY, JSON.stringify(cart));
+        updateCartCount();
+      }
+
+      function renderFilters() {
+        const categories = ["All", ...new Set(products.map((p) => p.category).filter(Boolean))];
+        filterBar.innerHTML = categories
+          .map((cat) => `<button type="button" class="filter-btn${cat === activeCategory ? " active" : ""}" data-cat="${escapeHTML(cat)}">${escapeHTML(cat)}</button>`)
+          .join("");
+      }
+
+      function renderGrid() {
+        const list = activeCategory === "All"
+          ? products
+          : products.filter((p) => p.category === activeCategory);
+
+        grid.innerHTML = list.map(renderCard).join("");
+        showStatus(list.length ? "" : "No artworks in this category yet.");
+      }
+
+      filterBar.addEventListener("click", (event) => {
+        const button = event.target.closest(".filter-btn");
+        if (!button) return;
+
+        activeCategory = button.dataset.cat;
+        const url = activeCategory === "All"
+          ? "/shop.html"
+          : `/shop.html?category=${encodeURIComponent(activeCategory)}`;
+        window.history.replaceState(null, "", url);
+
+        renderFilters();
+        renderGrid();
+      });
+
+      grid.addEventListener("click", (event) => {
+        const button = event.target.closest(".featured-add");
+        if (!button) return;
+
+        const product = productsById.get(button.dataset.id);
+        if (!product) return;
+
+        addToCart(product);
+        button.nextElementSibling.textContent = `${product.name || "Artwork"} added to your cart.`;
+      });
+
+      function loadProducts() {
+        fetch("/api/products")
+          .then((response) => {
+            if (!response.ok) throw new Error(`Request failed (${response.status})`);
+            return response.json();
+          })
+          .then((data) => {
+            products = Array.isArray(data) ? data : (data.products || []);
+            products.forEach((product) => {
+              productsById.set(String(product._id || product.id), product);
+            });
+
+            renderFilters();
+            renderGrid();
+          })
+          .catch((error) => {
+            console.error("Shop products error:", error);
+            showStatus("Products could not load. Please check the server.");
+          });
+      }
+
+      updateCartCount();
+      loadProducts();
+    })();
+  </script>
+
 </body>
 </html>
