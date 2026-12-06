@@ -2,7 +2,11 @@ const path = require("path");
 require("dotenv").config({ path: path.join(__dirname, "..", ".env") });
 
 const mongoose = require("mongoose");
+const connectDB = require("../config/db");
 const Product = require("../models/product");
+const { getProductExtras } = require("../utils/productExtras");
+
+const DISCOUNT_PERCENT = 20;
 
 const products = [
   {
@@ -99,22 +103,40 @@ const products = [
   },
 ];
 
+// Adds price, discount and reviews. A price already set in the list is kept.
+// Products with price 0 get a generated price. Descriptions are never changed here.
+function prepare(item) {
+  const extras = getProductExtras({ title: item.name });
+  const price = Number(item.price) > 0 ? Number(item.price) : extras.price;
+
+  return {
+    ...item,
+    price,
+    discountPrice: Math.round(price * (1 - DISCOUNT_PERCENT / 100)),
+    discountPercent: DISCOUNT_PERCENT,
+    reviews: extras.reviews,
+    averageRating: extras.averageRating,
+  };
+}
+
+// Deleting every product also deletes all reviews, so it needs an explicit --force flag
+const FORCE = process.argv.includes("--force");
+
 async function seed() {
-  // Accept either name so the seed works with the current .env
-  const uri = process.env.MONGODB_URI || process.env.MONGO_URI;
-
-  if (!uri) {
-    console.error("Seeding failed: MONGODB_URI is missing in ecommerce/.env");
-    process.exit(1);
-  }
-
   try {
-    await mongoose.connect(uri);
-    console.log("MongoDB connected");
+    await connectDB();
+
+    const existing = await Product.countDocuments();
+
+    if (existing > 0 && !FORCE) {
+      console.log(`${existing} products already exist. Nothing was changed.`);
+      console.log("To delete all products and seed again, run: node seed/seedProducts.js --force");
+      return;
+    }
 
     await Product.deleteMany({});
-    await Product.insertMany(products);
-    console.log(`${products.length} products saved`);
+    const saved = await Product.insertMany(products.map(prepare));
+    console.log(`${saved.length} products saved`);
   } catch (error) {
     console.error("Seeding failed:", error.message);
     process.exitCode = 1;

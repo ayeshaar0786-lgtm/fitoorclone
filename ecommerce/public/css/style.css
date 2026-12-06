@@ -67,7 +67,8 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
 }
 
 .topbar a:hover,
-.topbar a:focus-visible {
+.topbar a:focus-visible,
+.topbar a.active {
   color: var(--gold);
 }
 
@@ -174,7 +175,7 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
   inset: 0;
   overflow: hidden;
   opacity: 0;
-  transition: opacity 0.6s ease;
+  transition: opacity 0.3s ease;
 }
 
 .hero-slider .slide.active {
@@ -349,7 +350,7 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
   background: var(--gold);
 }
 
-/* ===== Slide animations ===== */
+/* ===== Slide animations (faster) ===== */
 
 @keyframes s1Text {
   from { opacity: 0; translate: 0 -30px; }
@@ -396,21 +397,21 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
   to   { opacity: 1; translate: 0 0; rotate: 8deg; }
 }
 
-.hero-slider .s1.active .slide-text    { animation: s1Text 0.4s ease-out both; }
-.hero-slider .s1.active .collage-back  { animation: s1Top 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s both; }
-.hero-slider .s1.active .collage-front { animation: s1Bottom 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.45s both; }
+.hero-slider .s1.active .slide-text    { animation: s1Text 0.25s ease-out both; }
+.hero-slider .s1.active .collage-back  { animation: s1Top 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s both; }
+.hero-slider .s1.active .collage-front { animation: s1Bottom 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s both; }
 
-.hero-slider .s2.active .slide-text    { animation: s2Text 0.5s ease-out both; }
-.hero-slider .s2.active .slide-photo   { animation: s2Photo 0.45s ease-out 0.3s both; }
+.hero-slider .s2.active .slide-text    { animation: s2Text 0.3s ease-out both; }
+.hero-slider .s2.active .slide-photo   { animation: s2Photo 0.28s ease-out 0.12s both; }
 
-.hero-slider .s3.active .slide-text    { animation: s3Text 0.4s ease-out both; }
-.hero-slider .s3.active .slide-photo   { animation: s3Photo 0.45s ease-out 0.3s both; }
+.hero-slider .s3.active .slide-text    { animation: s3Text 0.25s ease-out both; }
+.hero-slider .s3.active .slide-photo   { animation: s3Photo 0.28s ease-out 0.12s both; }
 
-.hero-slider .s4.active .slide-text    { animation: s4Text 0.35s ease-out both; }
-.hero-slider .s4.active .slide-photo   { animation: s4Photo 0.5s ease-out 0.3s both; }
+.hero-slider .s4.active .slide-text    { animation: s4Text 0.22s ease-out both; }
+.hero-slider .s4.active .slide-photo   { animation: s4Photo 0.3s ease-out 0.12s both; }
 
-.hero-slider .s5.active .slide-text    { animation: s5Text 0.4s ease-out both; }
-.hero-slider .s5.active .slide-photo   { animation: s5Photo 0.5s ease-out 0.3s both; }
+.hero-slider .s5.active .slide-text    { animation: s5Text 0.25s ease-out both; }
+.hero-slider .s5.active .slide-photo   { animation: s5Photo 0.3s ease-out 0.12s both; }
 
 /* ===== Sections and category cards ===== */
 
@@ -494,15 +495,18 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
   color: var(--gold);
 }
 
-/* ===== Product cards ===== */
+/* ===== Product cards (uniform size) ===== */
 
 .product-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
   gap: 24px;
+  align-items: stretch;
 }
 
 .product-card {
+  display: flex;
+  flex-direction: column;
   min-width: 0;
   padding: 12px;
   border: 1px solid var(--border);
@@ -516,15 +520,21 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
   box-shadow: 0 6px 18px rgb(0 0 0 / 12%);
 }
 
+/* Fixed 4:5 frame, so every image box has the same size */
 .img-wrap {
   position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 5;
   overflow: hidden;
   background: var(--cream);
 }
 
 .img-wrap img {
   width: 100%;
-  height: 270px;
+  height: 100%;
+  padding: 10px;
   object-fit: contain;
 }
 
@@ -540,19 +550,30 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
   font-weight: 700;
 }
 
+/* Same title height, so price and buttons line up across cards */
 .product-card h3 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.6em;
   margin: 12px 0 5px;
   font-size: 18px;
+  line-height: 1.3;
 }
 
-.price {
+.product-card .price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 2.2em;
   margin: 8px 0 12px;
   font-family: var(--ui-font);
   font-size: 15px;
 }
 
 .old-price {
-  margin-right: 6px;
   color: #888;
   text-decoration: line-through;
 }
@@ -562,8 +583,19 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
   font-weight: 700;
 }
 
+.discount-badge {
+  padding: 2px 8px;
+  background: var(--red);
+  color: #fff;
+  font-family: var(--ui-font);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Button always stays at the bottom of the card */
 .product-card .btn {
   width: 100%;
+  margin-top: auto;
 }
 
 .cart-message {
@@ -670,6 +702,10 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
 }
 
 .pd-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
   margin: 14px 0;
   font-family: var(--ui-font);
   font-size: 22px;
@@ -784,7 +820,7 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
   font-size: 14px;
 }
 
-/* ===== About, contact and cart pages ===== */
+/* ===== Content pages: about, contact, generic text ===== */
 
 .content {
   width: 100%;
@@ -803,38 +839,167 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
   font-size: 18px;
 }
 
-form {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  margin-top: 20px;
+.about-page,
+.contact-page {
+  max-width: 1000px;
 }
 
-input,
-textarea {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid #ccc;
+.about-heading {
+  margin-bottom: 18px;
+  font-size: 24px;
+}
+
+/* Our qualities */
+
+.qualities {
+  margin-top: 48px;
+}
+
+.qualities-title {
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.qualities-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.quality-card {
+  padding: 28px 22px;
+  border: 1px solid var(--border);
   background: #fff;
-  font-family: inherit;
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.quality-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--gold);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 10%);
+}
+
+.quality-icon {
+  display: grid;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 16px;
+  place-items: center;
+  border-radius: 50%;
+  background: #000;
+  color: var(--gold);
+  font-size: 26px;
+}
+
+.quality-card h3 {
+  margin-bottom: 10px;
+  font-size: 19px;
+}
+
+.quality-card p {
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--ui-font);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Contact info and message form */
+
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 48px;
+  margin-top: 40px;
+  align-items: start;
+}
+
+.contact-info {
+  padding: 28px;
+  border: 1px solid var(--border);
+  background: var(--cream);
+}
+
+.contact-name {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.contact-role {
+  margin-bottom: 20px;
+  color: var(--muted);
+  font-family: var(--ui-font);
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.contact-list {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--ui-font);
   font-size: 16px;
 }
 
-input:focus,
-textarea:focus {
-  outline: 2px solid var(--gold);
-  outline-offset: 1px;
+.contact-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  word-break: break-word;
 }
 
-textarea {
-  min-height: 140px;
-  resize: vertical;
+.contact-list i {
+  width: 20px;
+  color: var(--gold);
+  text-align: center;
+}
+
+.contact-list a:hover {
+  color: var(--gold);
+}
+
+.contact-form-wrap .contact-form {
+  position: relative;
+  margin-top: 0;
+}
+
+.contact-form label {
+  display: grid;
+  gap: 6px;
+  font-family: var(--ui-font);
+  font-size: 14px;
+}
+
+.contact-form .btn {
+  width: 100%;
+}
+
+/* Hidden honeypot field: off screen for people, visible to bots */
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
 }
 
 .form-msg {
+  min-height: 1.4em;
   margin-top: 12px;
   color: var(--green);
+  font-family: var(--ui-font);
+  font-size: 14px;
 }
+
+.form-msg.error {
+  color: var(--red);
+}
+
+/* Cart page */
 
 .cart-item {
   display: grid;
@@ -868,6 +1033,17 @@ textarea {
   margin-left: 8px;
 }
 
+.cart-unit-price {
+  margin: 6px 0;
+  font-family: var(--ui-font);
+  font-size: 14px;
+}
+
+.cart-unit-price .old-price,
+.cart-unit-price .new-price {
+  margin-right: 6px;
+}
+
 .cart-remove {
   padding: 0;
   border: 0;
@@ -884,6 +1060,49 @@ textarea {
 #cart-summary p {
   margin: 8px 0 16px;
   color: var(--muted);
+}
+
+.cart-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+/* Generic form controls (used by contact, about and cart pages) */
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  background: #fff;
+  font-family: inherit;
+  font-size: 16px;
+}
+
+input:focus,
+textarea:focus {
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+}
+
+textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.form-msg-plain {
+  margin-top: 12px;
+  color: var(--green);
 }
 
 /* ===== Footer ===== */
@@ -974,6 +1193,7 @@ textarea {
 .footer-newsletter {
   display: flex;
   flex-direction: row;
+  margin-top: 0;
 }
 
 .footer-newsletter input {
@@ -1044,7 +1264,7 @@ textarea {
   color: #fff;
 }
 
-/* ===== Welcome text on slider and responsive layouts ===== */
+/* ===== Responsive layouts ===== */
 
 @media (max-width: 1000px) {
   .footer-top {
@@ -1113,6 +1333,11 @@ textarea {
 
   .pd-grid,
   .review-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .about-grid {
     grid-template-columns: 1fr;
     gap: 28px;
   }
@@ -1198,7 +1423,7 @@ textarea {
   }
 
   .img-wrap img {
-    height: 190px;
+    padding: 6px;
   }
 
   .product-card {
@@ -1213,6 +1438,10 @@ textarea {
     min-height: 40px;
     padding: 8px;
     font-size: 14px;
+  }
+
+  .qualities-grid {
+    grid-template-columns: 1fr;
   }
 
   .cart-item {
@@ -1231,6 +1460,10 @@ textarea {
 
   #cart-summary {
     text-align: left;
+  }
+
+  .cart-actions {
+    justify-content: flex-start;
   }
 
   .footer-top {

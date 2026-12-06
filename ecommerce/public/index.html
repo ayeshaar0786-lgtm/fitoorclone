@@ -16,7 +16,7 @@
     <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
     <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
     <a href="https://www.pinterest.com/" target="_blank" rel="noopener noreferrer" aria-label="Pinterest"><i class="fa-brands fa-pinterest-p"></i></a>
-    <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+    <a href="https://wa.me/923045672131" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
     <a href="/cart.html">Cart (<span data-cart-count>0</span>)</a>
   </div>
 
@@ -39,9 +39,9 @@
 
   <main>
     <!-- Home slider: 5 slides -->
-    <section class="hero-slider" aria-label="Featured artwork">
+    <section class="hero-slider" aria-label="Featured collections">
 
-      <!-- Slide 1: welcome. Playfair Display, white. Circles drop in from top and bottom -->
+      <!-- Slide 1: welcome -->
       <div class="slide s1 active">
         <div class="slide-text">
           <p class="welcome-line">PAKISTAN'S FIRST ART MARKETPLACE</p>
@@ -57,7 +57,7 @@
         </div>
       </div>
 
-      <!-- Slide 2: calligraphy. Cinzel, gold on maroon. Text blurs in, photo slides from right -->
+      <!-- Slide 2: calligraphy -->
       <div class="slide s2">
         <div class="slide-text">
           <p class="collection-label">FITOOR FEATURED COLLECTION</p>
@@ -70,7 +70,7 @@
         <img class="slide-photo" src="/images/slide3.jpg" alt="Arabic calligraphy in red and gold">
       </div>
 
-      <!-- Slide 3: city. Oswald, orange and gold. Text on the right, photo on the left -->
+      <!-- Slide 3: city -->
       <div class="slide s3">
         <div class="slide-text">
           <p class="collection-label">FITOOR FEATURED COLLECTION</p>
@@ -83,7 +83,7 @@
         <img class="slide-photo" src="/images/slide4.jpg" alt="Old bazaar painting">
       </div>
 
-      <!-- Slide 4: phone case. Montserrat, purple and white. Photo flips in -->
+      <!-- Slide 4: phone case -->
       <div class="slide s4">
         <div class="slide-text">
           <p class="collection-label">FITOOR FEATURED COLLECTION</p>
@@ -96,7 +96,7 @@
         <img class="slide-photo" src="/images/slide5.jpg" alt="Phone case">
       </div>
 
-      <!-- Slide 5: sailboat board. Bebas Neue, blue and gold. Photo drops in tilted -->
+      <!-- Slide 5: sailboat -->
       <div class="slide s5">
         <div class="slide-text">
           <p class="collection-label">FITOOR FEATURED COLLECTION</p>
@@ -114,7 +114,7 @@
       <div class="dots"></div>
     </section>
 
-    <!-- Categories (photo paths from seed/product.js) -->
+    <!-- Categories -->
     <section class="section">
       <h1 class="section-title">Explore Our Art</h1>
       <div class="cat-grid">
@@ -137,32 +137,11 @@
       </div>
     </section>
 
-    <!-- Featured products: slider cards first, then database products (photo paths from seed/product.js) -->
+    <!-- Featured products: loaded from the database -->
     <section class="section">
       <h2 class="section-title">Featured Artworks</h2>
       <div id="featured" class="product-grid">
-
-        <article class="product-card">
-          <div class="img-wrap"><img src="/images/slide6.jpg" alt="Sailboat painting"></div>
-          <h3>Of Seas and Skies</h3>
-          <p class="price"><span class="new-price">Price on request</span></p>
-          <a href="/shop.html" class="btn">View Details</a>
-        </article>
-
-        <article class="product-card">
-          <div class="img-wrap"><img src="/images/slide3.jpg" alt="Arabic calligraphy in red and gold"></div>
-          <h3>Islamic Art</h3>
-          <p class="price"><span class="new-price">Price on request</span></p>
-          <a href="/shop.html?category=Calligraphy" class="btn">View Details</a>
-        </article>
-
-        <article class="product-card">
-          <div class="img-wrap"><img src="/images/slide4.jpg" alt="Old bazaar painting"></div>
-          <h3>Old Cities</h3>
-          <p class="price"><span class="new-price">Price on request</span></p>
-          <a href="/shop.html?category=Paintings" class="btn">View Details</a>
-        </article>
-
+        <p class="empty">Loading artworks…</p>
       </div>
       <p class="center"><a href="/shop.html" class="btn">View All Artworks</a></p>
     </section>
@@ -245,6 +224,9 @@
   <script>
     (() => {
       const CART_KEY = "fitoorCart";
+      const FEATURED_LIMIT = 8;
+      const DISCOUNT_RATE = 0.2;
+
       const featured = document.getElementById("featured");
       const productsById = new Map();
 
@@ -252,6 +234,17 @@
         String(value).replace(/[&<>"']/g, (c) => ({
           "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
         })[c]);
+
+      const formatPKR = (amount) => `PKR ${Number(amount).toLocaleString("en-PK")}`;
+
+      // Uses the saved discount price. Falls back to calculating it if missing.
+      function getPrices(product) {
+        const original = Number(product.price) || 0;
+        const percent = Number(product.discountPercent) || Math.round(DISCOUNT_RATE * 100);
+        const discounted =
+          Number(product.discountPrice) || Math.round(original * (1 - percent / 100));
+        return { original, discounted, percent };
+      }
 
       function getCart() {
         try {
@@ -273,37 +266,29 @@
         const id = String(product._id || product.id || "");
         const name = escapeHTML(product.name || "Artwork");
         const image = escapeHTML(product.image || "/images/logo.png");
-        const original = Number(product.price) || 0;
+        const { original, discounted, percent } = getPrices(product);
 
-        // No price in the database: show "Price on request" and no cart button
-        if (original === 0) {
-          return `
-            <article class="product-card">
-              <a href="/product.html?id=${encodeURIComponent(id)}">
-                <div class="img-wrap">
-                  <img src="${image}" alt="${name}" loading="lazy">
-                </div>
-                <h3>${name}</h3>
-              </a>
-              <p class="price"><span class="new-price">Price on request</span></p>
-            </article>`;
-        }
+        const priceHtml = original > 0
+          ? `<p class="price">
+               <span class="old-price">${formatPKR(original)}</span>
+               <span class="new-price">${formatPKR(discounted)}</span>
+             </p>`
+          : "";
 
-        const price = Math.round(original * 0.8);
+        const badgeHtml = percent > 0 && original > 0
+          ? `<span class="badge">${percent}% OFF</span>`
+          : "";
 
         return `
           <article class="product-card">
             <a href="/product.html?id=${encodeURIComponent(id)}">
               <div class="img-wrap">
                 <img src="${image}" alt="${name}" loading="lazy">
-                <span class="badge">20% OFF</span>
+                ${badgeHtml}
               </div>
               <h3>${name}</h3>
             </a>
-            <p class="price">
-              <span class="old-price">PKR ${original.toLocaleString("en-PK")}</span>
-              <span class="new-price">PKR ${price.toLocaleString("en-PK")}</span>
-            </p>
+            ${priceHtml}
             <button class="btn featured-add" type="button" data-id="${escapeHTML(id)}">Add to Cart</button>
             <p class="cart-message" role="status" aria-live="polite"></p>
           </article>`;
@@ -312,7 +297,7 @@
       function addToCart(product) {
         const cart = getCart();
         const id = String(product._id || product.id);
-        const original = Number(product.price) || 0;
+        const { original, discounted } = getPrices(product);
         const existing = cart.find((item) => String(item.id) === id);
 
         if (existing) {
@@ -323,7 +308,7 @@
             name: product.name || "Artwork",
             image: product.image || "",
             originalPrice: original,
-            price: Math.round(original * 0.8),
+            price: discounted,
             quantity: 1
           });
         }
@@ -332,7 +317,7 @@
         updateCartCount();
       }
 
-      // One click handler for all "Add to Cart" buttons in the grid
+      // One click handler for every "Add to Cart" button in the grid
       featured.addEventListener("click", (event) => {
         const button = event.target.closest(".featured-add");
         if (!button) return;
@@ -344,32 +329,29 @@
         button.nextElementSibling.textContent = `${product.name || "Artwork"} added to your cart.`;
       });
 
-      function loadFeatured() {
-        fetch("/api/products")
-          .then((response) => {
-            if (!response.ok) throw new Error(`Request failed (${response.status})`);
-            return response.json();
-          })
-          .then((data) => {
-            const products = Array.isArray(data) ? data : (data.products || []);
+      async function loadFeatured() {
+        try {
+          const response = await fetch("/api/products");
+          if (!response.ok) throw new Error(`Request failed (${response.status})`);
 
-            // Skip database products whose photo is already shown in the static cards above
-            const shownImages = new Set(
-              Array.from(featured.querySelectorAll("img")).map((img) => img.getAttribute("src"))
-            );
-            const extra = products.filter((product) => !shownImages.has(product.image));
+          const data = await response.json();
+          const products = Array.isArray(data) ? data : (data.products || []);
+          const featuredList = products.slice(0, FEATURED_LIMIT);
 
-            extra.forEach((product) => {
-              productsById.set(String(product._id || product.id), product);
-            });
+          if (!featuredList.length) {
+            featured.innerHTML = `<p class="empty">No artworks yet. Please check back soon.</p>`;
+            return;
+          }
 
-            if (extra.length) {
-              featured.insertAdjacentHTML("beforeend", extra.map(renderCard).join(""));
-            }
-          })
-          .catch((error) => {
-            console.error("Featured products error:", error);
+          featuredList.forEach((product) => {
+            productsById.set(String(product._id || product.id), product);
           });
+
+          featured.innerHTML = featuredList.map(renderCard).join("");
+        } catch (error) {
+          console.error("Featured products error:", error);
+          featured.innerHTML = `<p class="empty">Could not load artworks. Please refresh the page.</p>`;
+        }
       }
 
       updateCartCount();

@@ -1,26 +1,38 @@
 const mongoose = require("mongoose");
 
-let connectionPromise;
+let connectionPromise = null;
 
-async function connectDB() {
-  const uri = process.env.MONGODB_URI;
+function getMongoUri() {
+  // Accepts either name, so the API routes and the seed scripts use the same value
+  const uri = process.env.MONGODB_URI || process.env.MONGO_URI;
 
   if (!uri) {
-    throw new Error("MONGODB_URI is not set in the environment variables.");
+    throw new Error(
+      "MongoDB connection string is not set. Add MONGODB_URI to the environment variables."
+    );
   }
 
-  // Reuse an existing connection
+  return uri;
+}
+
+async function connectDB() {
+  // Already connected: reuse it
   if (mongoose.connection.readyState === 1) {
     return mongoose.connection;
   }
 
-  // Reuse an in-progress connection attempt
+  // Disconnected: forget the old promise so a new connection is made
+  if (mongoose.connection.readyState === 0) {
+    connectionPromise = null;
+  }
+
+  // Connecting: reuse the attempt that is already in progress
   if (!connectionPromise) {
     connectionPromise = mongoose
-      .connect(uri)
-      .then(() => {
+      .connect(getMongoUri(), { serverSelectionTimeoutMS: 10000 })
+      .then((instance) => {
         console.log("MongoDB connected");
-        return mongoose.connection;
+        return instance.connection;
       })
       .catch((error) => {
         connectionPromise = null;

@@ -15,7 +15,7 @@
     <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
     <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
     <a href="https://www.pinterest.com/" target="_blank" rel="noopener noreferrer" aria-label="Pinterest"><i class="fa-brands fa-pinterest-p"></i></a>
-    <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+    <a href="https://wa.me/923045672131" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
     <a href="/cart.html">Cart (<span data-cart-count>0</span>)</a>
   </div>
 
@@ -36,23 +36,77 @@
     <a href="/shop.html?category=Calligraphy">Calligraphy</a>
   </nav>
 
-  <main class="content">
-    <h1>About Fitoor</h1>
+  <main class="content about-page">
+    <h1>About Us</h1>
 
     <p>
-      Fitoor is Pakistan's first art marketplace. We bring paintings, drawings, calligraphy,
-      and mandalas from artists across Pakistan to people who want art in their homes and offices.
+      Fitoor is an art store from Pakistan that brings original paintings, drawings,
+      mandalas and calligraphy to art lovers everywhere. Every artwork is chosen for its
+      color, detail and the story behind it, so that it can become a part of your home.
+    </p>
+    <p>
+      Our mission is simple: make genuine Pakistani art easy to discover, easy to buy,
+      and a pleasure to live with. Whether you are looking for your first piece or adding to
+      a growing collection, we are here to help you find the right one.
     </p>
 
-    <p>
-      Our name, Fitoor, means a natural and pure feeling. Our goal is simple: to make
-      original art easy to find, easy to buy, and a part of everyday life.
-    </p>
+    <div class="about-grid">
+      <section class="contact-info" aria-labelledby="contactHeading">
+        <h2 id="contactHeading" class="about-heading">Contact Information</h2>
 
-    <p>
-      Every artwork in our collection is chosen for its quality and its story. If you have
-      a question about a piece, or want a custom work, <a href="/contact.html" class="pd-link">contact us</a>.
-    </p>
+        <div class="contact-person">
+          <p class="contact-name">Ayesha Mansoor</p>
+          <p class="contact-role">Founder, Fitoor</p>
+        </div>
+
+        <ul class="contact-list">
+          <li>
+            <i class="fa-solid fa-location-dot"></i>
+            <span>Lahore, Pakistan</span>
+          </li>
+          <li>
+            <i class="fa-solid fa-mobile-screen"></i>
+            <a href="tel:+923045672131">0304 567 2131</a>
+          </li>
+          <li>
+            <i class="fa-regular fa-envelope"></i>
+            <a href="mailto:ayeshamansoor970@gmail.com">ayeshamansoor970@gmail.com</a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="contact-form-wrap" aria-labelledby="formHeading">
+        <h2 id="formHeading" class="about-heading">Send Us a Message</h2>
+
+        <form id="contactForm" class="contact-form" novalidate>
+          <label>
+            Your name
+            <input name="name" maxlength="60" required>
+          </label>
+
+          <label>
+            Email
+            <input type="email" name="email" maxlength="120" required>
+          </label>
+
+          <label>
+            Phone (optional)
+            <input type="tel" name="phone" maxlength="20">
+          </label>
+
+          <label>
+            Message
+            <textarea name="message" maxlength="2000" required></textarea>
+          </label>
+
+          <!-- Honeypot: hidden from people, bots often fill it in -->
+          <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp-field" aria-hidden="true">
+
+          <button type="submit" class="btn">Send Message</button>
+          <p id="contactMsg" class="form-msg" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </div>
   </main>
 
   <footer class="site-footer">
@@ -129,20 +183,48 @@
 
   <script>
     (() => {
-      const CART_KEY = "fitoorCart";
+      const form = document.getElementById("contactForm");
+      const msg = document.getElementById("contactMsg");
+      const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-      function getCart() {
-        try {
-          const cart = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
-          return Array.isArray(cart) ? cart : [];
-        } catch {
-          return [];
+      const showMessage = (text, isError = false) => {
+        msg.textContent = text;
+        msg.classList.toggle("error", isError);
+      };
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const button = form.querySelector("button[type='submit']");
+        const data = Object.fromEntries(new FormData(form));
+
+        if (!data.name.trim() || !data.message.trim()) {
+          return showMessage("Please enter your name and message.", true);
         }
-      }
+        if (!EMAIL_RE.test(data.email.trim())) {
+          return showMessage("Please enter a valid email address.", true);
+        }
 
-      const count = getCart().reduce((total, item) => total + (Number(item.quantity) || 0), 0);
-      document.querySelectorAll("[data-cart-count]").forEach((node) => {
-        node.textContent = count;
+        button.disabled = true;
+        showMessage("Sending…");
+
+        try {
+          const response = await fetch("/api/contact", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data),
+          });
+
+          const result = await response.json();
+          if (!response.ok) throw new Error(result.message || "Could not send your message.");
+
+          form.reset();
+          showMessage(result.message || "Thank you! Your message has been sent.");
+        } catch (error) {
+          showMessage(error.message, true);
+        } finally {
+          button.disabled = false;
+        }
       });
     })();
   </script>

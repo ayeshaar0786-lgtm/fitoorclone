@@ -184,6 +184,8 @@
           "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
         })[c]);
 
+      const formatPKR = (amount) => `PKR ${Number(amount).toLocaleString("en-PK")}`;
+
       const stars = (value) => {
         const full = Math.round(Number(value) || 0);
         return "★".repeat(full) + "☆".repeat(5 - full);
@@ -194,8 +196,20 @@
           ? reviews.reduce((sum, review) => sum + Number(review.rating), 0) / reviews.length
           : 0;
 
+      // Review date: seeded reviews use "date", new reviews may use "createdAt"
+      const reviewDate = (review) => review.date || review.createdAt;
+
       const formatDate = (iso) =>
         iso ? new Date(iso).toLocaleDateString("en-PK", { day: "numeric", month: "short", year: "numeric" }) : "";
+
+      // Uses the price saved in the database. Falls back to calculating it if missing.
+      function getPrices() {
+        const original = Number(product.price) || 0;
+        const percent = Number(product.discountPercent) || 0;
+        const discounted =
+          Number(product.discountPrice) || Math.round(original * (1 - percent / 100));
+        return { original, discounted, percent };
+      }
 
       function getCart() {
         try {
@@ -221,15 +235,16 @@
         $("pdName").textContent = product.name;
         $("pdDescription").textContent = product.description || "";
 
-        const price = Number(product.price) || 0;
-        if (price === 0) {
+        const { original, discounted, percent } = getPrices();
+
+        if (original === 0) {
           $("pdPrice").innerHTML = `<span class="new-price">Price on request</span>`;
           $("pdCartArea").innerHTML = `<a href="/contact.html" class="btn">Contact Us for Price</a>`;
         } else {
-          const discounted = Math.round(price * 0.8);
           $("pdPrice").innerHTML =
-            `<span class="old-price">PKR ${price.toLocaleString("en-PK")}</span>` +
-            `<span class="new-price">PKR ${discounted.toLocaleString("en-PK")}</span>`;
+            `<span class="old-price">${formatPKR(original)}</span>` +
+            `<span class="new-price">${formatPKR(discounted)}</span>` +
+            (percent > 0 ? `<span class="discount-badge">${percent}% OFF</span>` : "");
           $("pdCartArea").innerHTML = `<button type="button" class="btn" id="pdAddBtn">Add to Cart</button>`;
         }
 
@@ -271,7 +286,7 @@
                     <div class="review-card-head">
                       <strong>${escapeHTML(review.name)}</strong>
                       <span class="stars">${stars(review.rating)}</span>
-                      <span class="rating-text">${formatDate(review.createdAt)}</span>
+                      <span class="rating-text">${formatDate(reviewDate(review))}</span>
                     </div>
                     <p>${escapeHTML(review.comment)}</p>
                   </article>`
@@ -283,7 +298,7 @@
       function addToCart() {
         const cart = getCart();
         const id = String(product._id);
-        const original = Number(product.price) || 0;
+        const { original, discounted } = getPrices();
         const existing = cart.find((item) => String(item.id) === id);
 
         if (existing) {
@@ -294,7 +309,7 @@
             name: product.name,
             image: product.image,
             originalPrice: original,
-            price: Math.round(original * 0.8),
+            price: discounted,
             quantity: 1,
           });
         }

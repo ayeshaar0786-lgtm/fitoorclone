@@ -15,7 +15,7 @@
     <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
     <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
     <a href="https://www.pinterest.com/" target="_blank" rel="noopener noreferrer" aria-label="Pinterest"><i class="fa-brands fa-pinterest-p"></i></a>
-    <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+    <a href="https://wa.me/923045672131" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
     <a href="/cart.html" class="active">Cart (<span data-cart-count>0</span>)</a>
   </div>
 
@@ -46,10 +46,13 @@
 
       <div id="cartList"></div>
 
-      <div id="cart-summary" style="display: none;">
+      <div id="cart-summary" hidden>
         <p>Items: <span id="cartItems">0</span></p>
         <p><strong>Subtotal: PKR <span id="cartSubtotal">0</span></strong></p>
-        <a href="/contact.html" class="btn">Contact Us to Place Order</a>
+        <div class="cart-actions">
+          <button type="button" class="btn" id="clearCartBtn">Clear Cart</button>
+          <a href="/contact.html" class="btn">Contact Us to Place Order</a>
+        </div>
       </div>
     </div>
   </main>
@@ -129,14 +132,19 @@
   <script>
     (() => {
       const CART_KEY = "fitoorCart";
+      const MAX_QTY = 99;
+
       const list = document.getElementById("cartList");
       const emptyMsg = document.getElementById("cartEmpty");
       const summary = document.getElementById("cart-summary");
+      const clearBtn = document.getElementById("clearCartBtn");
 
       const escapeHTML = (value = "") =>
         String(value).replace(/[&<>"']/g, (c) => ({
           "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
         })[c]);
+
+      const formatPKR = (amount) => `PKR ${Number(amount).toLocaleString("en-PK")}`;
 
       function getCart() {
         try {
@@ -165,13 +173,13 @@
 
         if (!cart.length) {
           list.innerHTML = "";
-          emptyMsg.style.display = "";
-          summary.style.display = "none";
+          emptyMsg.hidden = false;
+          summary.hidden = true;
           return;
         }
 
-        emptyMsg.style.display = "none";
-        summary.style.display = "";
+        emptyMsg.hidden = true;
+        summary.hidden = false;
 
         let subtotal = 0;
         let items = 0;
@@ -179,24 +187,32 @@
         list.innerHTML = cart
           .map((item, index) => {
             const price = Number(item.price) || 0;
-            const quantity = Number(item.quantity) || 1;
-            const total = price * quantity;
-            subtotal += total;
+            const original = Number(item.originalPrice) || 0;
+            const quantity = Math.min(Math.max(Number(item.quantity) || 1, 1), MAX_QTY);
+            const lineTotal = price * quantity;
+
+            subtotal += lineTotal;
             items += quantity;
+
+            const priceHtml =
+              original > price
+                ? `<span class="old-price">${formatPKR(original)}</span>
+                   <span class="new-price">${formatPKR(price)}</span>`
+                : `<span class="new-price">${formatPKR(price)}</span>`;
 
             return `
               <div class="cart-item">
                 <img src="${escapeHTML(item.image || "/images/logo.png")}" alt="${escapeHTML(item.name)}">
                 <div>
                   <h2>${escapeHTML(item.name)}</h2>
-                  <p>PKR ${price.toLocaleString("en-PK")} each</p>
+                  <p class="cart-unit-price">${priceHtml} each</p>
                   <label>
                     Quantity
-                    <input type="number" min="1" max="99" value="${quantity}" data-index="${index}">
+                    <input type="number" min="1" max="${MAX_QTY}" value="${quantity}" data-index="${index}">
                   </label>
                   <button type="button" class="cart-remove" data-index="${index}">Remove</button>
                 </div>
-                <strong>PKR ${total.toLocaleString("en-PK")}</strong>
+                <strong>${formatPKR(lineTotal)}</strong>
               </div>`;
           })
           .join("");
@@ -211,8 +227,9 @@
         const cart = getCart();
         const index = Number(event.target.dataset.index);
         let quantity = parseInt(event.target.value, 10);
+
         if (!Number.isFinite(quantity) || quantity < 1) quantity = 1;
-        if (quantity > 99) quantity = 99;
+        if (quantity > MAX_QTY) quantity = MAX_QTY;
 
         if (cart[index]) {
           cart[index].quantity = quantity;
@@ -226,6 +243,17 @@
         const cart = getCart();
         cart.splice(Number(event.target.dataset.index), 1);
         saveCart(cart);
+      });
+
+      clearBtn.addEventListener("click", () => {
+        if (confirm("Remove all items from your cart?")) {
+          saveCart([]);
+        }
+      });
+
+      // Keep the cart in sync if it changes in another tab
+      window.addEventListener("storage", (event) => {
+        if (event.key === CART_KEY) render();
       });
 
       render();

@@ -1,28 +1,55 @@
 const connectDB = require("../../config/db");
 const Product = require("../../models/product");
 
+// Fields that are set by the server, never by the client on create.
+// Reviews start empty and are added only through the reviews route.
+const PROTECTED_FIELDS = ["_id", "__v", "reviews", "averageRating"];
+
+function sendError(res, status, message) {
+  return res.status(status).json({ message });
+}
+
+function cleanCreate(body) {
+  const data = { ...body };
+  PROTECTED_FIELDS.forEach((field) => delete data[field]);
+  return data;
+}
+
 module.exports = async function handler(req, res) {
   try {
-    await connectDB();
-
-    if (req.method === "GET") {
-      const products = await Product.find().sort({ _id: 1 });
-      return res.status(200).json(products);
-    }
-
-    if (req.method === "POST") {
-      if (!req.body || typeof req.body !== "object") {
-        return res.status(400).json({ message: "Product data is required." });
+    switch (req.method) {
+      case "GET": {
+        await connectDB();
+        const products = await Product.find().sort({ _id: 1 }).lean();
+        return res.status(200).json(products);
       }
 
-      const product = await Product.create(req.body);
-      return res.status(201).json(product);
-    }
+      case "POST": {
+        if (!req.body || typeof req.body !== "object" || Array.isArray(req.body)) {
+          return sendError(res, 400, "Product data is required.");
+        }
 
-    res.setHeader("Allow", ["GET", "POST"]);
-    return res.status(405).json({ message: "Method not allowed." });
+        const data = cleanCreate(req.body);
+        if (!data.name) {
+          return sendError(res, 400, "Product name is required.");
+        }
+
+        await connectDB();
+        const product = await Product.create(data);
+        return res.status(201).json(product);
+      }
+
+      default:
+        res.setHeader("Allow", ["GET", "POST"]);
+        return sendError(res, 405, "Method not allowed.");
+    }
   } catch (error) {
     console.error("Products API error:", error);
-    return res.status(500).json({ message: "Could not process products request." });
+
+    if (error.name === "ValidationError") {
+      return sendError(res, 400, "Product data is not valid.");
+    }
+
+    return sendError(res, 500, "Could not process products request.");
   }
 };
